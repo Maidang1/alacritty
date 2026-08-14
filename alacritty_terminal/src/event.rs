@@ -56,6 +56,14 @@ pub enum Event {
 
     /// Child process exited.
     ChildExit(ExitStatus),
+
+    /// Shell-integration marker (`ESC ] 133 ; <kind>`), kind like `"A"`, `"B"`,
+    /// `"C"`, or `"D;0"`. Sleipnir patch.
+    Osc133(String),
+
+    /// Desktop notification (`ESC ] 9 ; <msg>` or `ESC ] 777 ; notify ; <msg>`).
+    /// Sleipnir patch.
+    DesktopNotification(String),
 }
 
 impl Debug for Event {
@@ -74,6 +82,8 @@ impl Debug for Event {
             Event::Bell => write!(f, "Bell"),
             Event::Exit => write!(f, "Exit"),
             Event::ChildExit(status) => write!(f, "ChildExit({status:?})"),
+            Event::Osc133(kind) => write!(f, "Osc133({kind})"),
+            Event::DesktopNotification(msg) => write!(f, "DesktopNotification({msg})"),
         }
     }
 }
